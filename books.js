@@ -1,11 +1,13 @@
 function renderBooks() {
-  const booksWrapper = document.querySelector('.books');
-  booksWrapper.innerHTML = 
-  `<div class="book">
+  const booksWrapper = document.querySelector(".books");
+  const books = getBooks();
+  const booksHTML = books
+    .map((book) => {
+      return `<div class="book">
     <figure class="book__img--wrapper">
-      <img src="assets/atomic habits.jpg" alt="" class="book__title" />
+      <img src="${book.url}" alt="" class="book__img" />
     </figure>
-    <div class="book__title">Atomic Habits</div>
+    <div class="book__title">${book.title}</div>
     <div class="book__ratings">
       <i class="fas fa-star"></i>
       <i class="fas fa-star"></i>
@@ -14,15 +16,22 @@ function renderBooks() {
       <i class="fas fa-star-half-alt"></i>
     </div>
     <div class="book__price">
-      <span class="book__price--normal">$59.95</span> $14.95
+      <span class="book__price">$${book.originalPrice.toFixed(2)}</span>
     </div>
-  </div>`
+  </div>`;
+    })
+    .join("");
+  booksWrapper.innerHTML = booksHTML;
 }
 
-setTimeout(() =>{
+setTimeout(() => {
   renderBooks();
-})
+});
 // FAKE DATA
+function filterBooks(event) {
+  console.log(event.target.value);
+}
+
 function getBooks() {
   return [
     {
