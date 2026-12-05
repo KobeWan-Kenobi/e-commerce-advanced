@@ -3,9 +3,15 @@ function renderBooks(filter) {
   const books = getBooks();
 
   if (filter == "LOW_TO_HIGH") {
-    books.sort((a, b) => a.originalPrice - b.originalPrice);
+    books.sort(
+      (a, b) =>
+        (a.salePrice || a.originalPrice) - (b.salePrice || b.originalPrice),
+    );
   } else if (filter == "HIGH_TO_LOW") {
-    books.sort((a, b) => b.originalPrice - a.originalPrice);
+    books.sort(
+      (a, b) =>
+        (b.salePrice || b.originalPrice) - (a.salePrice || a.originalPrice),
+    );
   } else if (filter == "RATING") {
     books.sort((a, b) => b.rating - a.rating);
   }
@@ -21,7 +27,7 @@ function renderBooks(filter) {
       ${ratingToStarsHTML(book.rating)}
     </div>
     <div class="book__price">
-      <span class="book__price">$${book.originalPrice.toFixed(2)}</span>
+      ${priceToHTML(book.originalPrice, book.salePrice)}
     </div>
   </div>`;
     })
@@ -50,6 +56,20 @@ function ratingToStarsHTML(rating) {
   }
 
   return ratingHTML;
+}
+
+function priceToHTML(originalPrice, salePrice) {
+  // if there is no sale price, return the original price
+
+  if (!salePrice) {
+    return `<span class="book__price">$${originalPrice.toFixed(2)}</span>`;
+  }
+  // if there's a sale price, return the original price with a strikethrough and the sale price next to it
+  else {
+    return `
+    <span class="book__price--normal">$${originalPrice.toFixed(2)}</span>
+    <span class="book__price--sale">$${salePrice.toFixed(2)}</span>`;
+  }
 }
 function filterBooks(event) {
   renderBooks(event.target.value);
